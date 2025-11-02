@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Secure HTTPS Server – Phase 1 + 2 Test UI</title>
+  
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'self';
+                 style-src 'self' 'unsafe-inline';
+                 connect-src 'self';
+                 img-src 'self' data:;
+                 base-uri 'self';
+                 form-action 'self';">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 2rem; line-height: 1.4; }
+    .row { display:flex; flex-wrap: wrap; gap:.5rem; margin-bottom: 1rem; }
+    button, a.btn { padding:.55rem .9rem; border-radius:.5rem; border:1px solid #8884; background:#eee; cursor:pointer; text-decoration:none; color:inherit; }
+    button:hover, a.btn:hover { background:#ddd; }
+    pre { background:#0b1020; color:#aef; padding:1rem; border-radius:.5rem; overflow:auto; max-height:55vh; }
+    small { opacity:.7; }
+  </style>
+</head>
+<body>
+  <h1>Secure HTTPS Server – Phase 1 + 2</h1>
+  <p>Quick buttons to test authentication, RBAC, JWT refresh, and logout in the <strong>browser</strong>.</p>
+
+  <div class="row">
+    <a class="btn" id="googleBtn" href="#">Login with Google</a>
+    <button id="registerBtn">Register (email/password)</button>
+    <button id="loginBtn">Login (email/password)</button>
+    <button id="logoutBtn">Logout (POST)</button>
+    <a class="btn" id="logoutGetBtn" href="#">Logout (GET)</a>
+  </div>
+
+  <div class="row">
+    <button id="meBtn">/auth/me</button>
+    <button id="profileBtn">/profile</button>
+    <button id="dashBtn">/dashboard</button>
+    <button id="adminBtn">/admin</button>
+    <button id="refreshBtn">/auth/refresh</button>
+  </div>
+
+  <h3>Response</h3>
+  <pre id="out">(responses appear here)</pre>
+  <p><small>If a protected route returns 401, log in first. Requests here use <code>credentials: 'include'</code>.</small></p>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

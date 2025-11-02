@@ -1,0 +1,12 @@
+const mongoose = require('mongoose');
+
+const UserSchema = new mongoose.Schema({
+  email:    { type: String, required: true, unique: true },
+  name:     { type: String },
+  passwordHash: { type: String },     // only for local users
+  provider: { type: String, default: 'local' },
+  googleId: { type: String },
+  roles:    { type: [String], default: ['User'] }
+}, { timestamps: true });
+
+module.exports = mongoose.model('User', UserSchema);
