@@ -11,7 +11,10 @@ const passport = require('passport');
 
 const app = express();
 
-app.use(helmet());
+
+app.set('view engine','ejs');
+app.set('views', path.join(__dirname,'views'));
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());

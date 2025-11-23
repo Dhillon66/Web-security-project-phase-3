@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="/dashboard.css"/>
+</head>
+<body>
+  <main class="card">
+    <h1>Welcome, <%= user.name || user.email %> 👋</h1>
+    <p class="muted">Signed in as: <strong><%= user.email %></strong></p>
+
+    <section class="section">
+      <h2>Update your profile</h2>
+
+      <% if (errors && errors.length) { %>
+        <ul class="errors">
+          <% errors.forEach(e => { %>
+            <li><%= e.msg %></li>
+          <% }) %>
+        </ul>
+      <% } %>
+
+      <form method="POST" action="/profile/update">
+        <label>Name</label>
+        <input name="name" value="<%= user.name || '' %>" required />
+
+        <label>Email</label>
+        <input name="email" value="<%= user.email || '' %>" required />
+
+        <label>Bio</label>
+        <textarea name="bio" maxlength="500"><%= user.bio || '' %></textarea>
+
+        <button type="submit">Save</button>
+      </form>
+    </section>
+
+    <a class="logout" href="/auth/logout">Logout</a>
+  </main>
+</body>
+</html>
